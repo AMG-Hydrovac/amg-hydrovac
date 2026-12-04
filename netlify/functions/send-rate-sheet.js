@@ -1,4 +1,4 @@
-/* AMG Hydrovac — emails the visitor their personalized rate sheet (PDF attached) right after the
+/* AMG Hydrovac — emails the visitor their rate sheet (PDF attached) right after the
    contact form succeeds, and copies the owner. The PDF is rebuilt here from the form answers with
    the same code the browser uses (assets/js/quote.js), so nothing uploaded by the visitor is ever
    forwarded. Sends through Resend (RESEND_API_KEY in Netlify environment variables). */
@@ -70,7 +70,7 @@ function emailHtml(e) {
     '<td style="color:#ffffff;font-size:20px;font-weight:700;letter-spacing:0.5px;">AMG HYDROVAC<div style="color:#F5A623;font-size:11px;letter-spacing:2px;font-weight:600;">HYDRO EXCAVATION · TORONTO &amp; THE GTA</div></td></tr></table></td></tr>' +
     '<tr><td style="padding:28px 28px 8px;">' +
     '<p style="margin:0 0 14px;font-size:16px;line-height:1.5;">Hi ' + esc(first) + ",</p>" +
-    '<p style="margin:0 0 14px;font-size:16px;line-height:1.5;">Thanks for reaching out. Your personalized rate sheet is attached as a PDF. It is the same sheet you saw on our site, so you can forward it or keep it on file.</p>' +
+    '<p style="margin:0 0 14px;font-size:16px;line-height:1.5;">Thanks for reaching out. Your rate sheet is attached as a PDF. It is the same sheet you saw on our site, so you can forward it or keep it on file.</p>' +
     '<p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;color:#b45309;font-weight:700;">YOUR MINIMUM DISPATCH · RATE SHEET ' + esc(e.id) + "</p>" +
     '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="font-size:15px;">' + rows +
     '<tr><td style="padding:10px 0 2px;color:#6b7280;">Subtotal</td><td style="padding:10px 0 2px 12px;text-align:right;color:#6b7280;">' + money(e.subtotal) + "</td></tr>" +
@@ -91,7 +91,7 @@ function emailHtml(e) {
 function emailText(e) {
   const first = (e.name || "").split(/\s+/)[0] || "there";
   const lines = e.minimum.map((l) => "  " + l.item + ": " + money(l.amount));
-  return "Hi " + first + ",\n\nThanks for reaching out. Your personalized rate sheet is attached as a PDF — the same sheet you saw on our site.\n\n" +
+  return "Hi " + first + ",\n\nThanks for reaching out. Your rate sheet is attached as a PDF — the same sheet you saw on our site.\n\n" +
     "YOUR MINIMUM DISPATCH · RATE SHEET " + e.id + "\n" + lines.join("\n") + "\n  Subtotal: " + money(e.subtotal) + "\n  HST (13%): " + money(e.hst) + "\n  Minimum dispatch total: " + money(e.total) + "\n\n" +
     "Everything else on the sheet is charged only if the job needs it. Rates are valid for 30 days.\n\n" +
     "Ready to book? Send the site address, what we are digging or cleaning, and the date you need.\nCall 1-888-482-4504 (24/7) · Text or WhatsApp 437-331-1609 · or reply to this email.\n\n" +

@@ -29,7 +29,7 @@
   /* Text */
   --text:    #E6E8EB;
   --muted:   #9AA6B2;
-  --faint:   #6B7682;
+  --faint:   #85909C;
 
   /* Accent — safety amber */
   --amber:     #F5A623;
@@ -254,7 +254,7 @@ strong { color: var(--text); font-weight: 600; }
 .brand-sub { font-size: 0.6rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
 
 .nav { display: none; }
-@media (min-width: 1024px) {
+@media (min-width: 1080px) {
   .nav { display: flex; align-items: center; gap: 0.35rem; }
 }
 .nav a {
@@ -276,7 +276,7 @@ strong { color: var(--text); font-weight: 600; }
 .nav a[aria-current="page"] { color: var(--text); }
 
 .header-cta { display: none; align-items: center; gap: 1rem; flex-shrink: 0; }
-@media (min-width: 1024px) { .header-cta { display: flex; } }
+@media (min-width: 1080px) { .header-cta { display: flex; } }
 .header-phone { display: flex; flex-direction: column; line-height: 1.1; text-align: right; }
 .header-phone span { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); }
 .header-phone a { font-family: var(--font-display); font-size: 1.1rem; color: var(--text); }
@@ -289,7 +289,7 @@ strong { color: var(--text); font-weight: 600; }
   background: var(--surface-3); border: 1px solid var(--line-strong);
   border-radius: var(--radius); cursor: pointer;
 }
-@media (min-width: 1024px) { .menu-toggle { display: none; } }
+@media (min-width: 1080px) { .menu-toggle { display: none; } }
 
 /* Mobile header call button (desktop shows the full phone block instead) */
 .header-call {
@@ -300,7 +300,7 @@ strong { color: var(--text); font-weight: 600; }
 }
 .header-call svg { width: 21px; height: 21px; }
 .header-call:hover { background: var(--amber-600); color: var(--ink); }
-@media (min-width: 1024px) { .header-call { display: none; } }
+@media (min-width: 1080px) { .header-call { display: none; } }
 .menu-toggle { flex-shrink: 0; }
 @media (max-width: 374px) {
   .header-inner { gap: 0.75rem; }
@@ -453,7 +453,26 @@ body.menu-open .mobile-menu nav a:nth-child(5) { transition-delay: 0.36s; }
 .hero h1 { margin: 1.25rem 0; }
 .hero h1 .line { display: block; overflow: hidden; }
 .hero h1 .line > span { display: block; will-change: transform; }
-.hero__sub { max-width: 560px; }
+.hero__sub { max-width: 640px; }
+/* Home hero on desktop: size the headline by viewport height as well as width so the headline,
+   lead and both buttons sit above the fold on laptop screens (Dec 2026; was 104px at 1366x768).
+   The media blocks use .hero .x selectors because the base rules for those classes come later in this file. */
+@media (min-width: 640px) {
+  .hero h1 { font-size: clamp(2.9rem, min(1.6rem + 6vw, 11vh), 6.5rem); }
+}
+@media (min-width: 1024px) and (max-height: 860px) {
+  .hero .hero__inner { padding-block: 2.25rem 2.5rem; }
+  .hero h1 { margin: 0.9rem 0 1rem; }
+  .hero .hero__actions { margin-top: 1.5rem; }
+  .hero .hero__stats { margin-top: 2rem; padding-top: 1.25rem; }
+}
+/* Phones: same aim, get the first button into the first screen */
+@media (max-width: 640px) {
+  .hero .hero__inner { padding-block: 1.75rem 3rem; }
+  .hero h1 { margin: 0.85rem 0 0.9rem; }
+  .hero .hero__sub { font-size: 1.02rem; }
+  .hero .hero__actions { margin-top: 1.4rem; gap: 0.75rem; }
+}
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
 .hero__stats {
   display: flex; flex-wrap: wrap; gap: clamp(1.5rem, 5vw, 3.5rem);
@@ -510,6 +529,66 @@ body.menu-open .mobile-menu nav a:nth-child(5) { transition-delay: 0.36s; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
   .marquee__track { animation: none; flex-wrap: wrap; justify-content: center; }
   .marquee__track[aria-hidden="true"] { display: none; }
+}
+
+/* ---------- Instant Rate Sheet band (Dec 2026, owner: make it the loudest thing on the site) ---------- */
+.rs-band { display: grid; gap: 2rem; align-items: center; padding: clamp(1.4rem, 0.9rem + 2.6vw, 2.75rem);
+  background: linear-gradient(135deg, rgba(245,166,35,0.16), rgba(245,166,35,0.04) 58%), var(--surface-2);
+  border: 1px solid var(--amber-line); border-radius: var(--radius-lg); }
+@media (min-width: 900px) { .rs-band { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr); gap: 3rem; } }
+.rs-band__copy { min-width: 0; }
+.rs-band__tag { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.38rem 0.75rem; background: var(--amber); color: #11140C;
+  font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; border-radius: var(--radius); }
+.rs-band__tag svg { width: 14px; height: 14px; flex-shrink: 0; }
+.rs-band h2 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 2.9rem); margin: 0.9rem 0 0.7rem; }
+.rs-band p { color: var(--muted); font-size: var(--fs-lead); line-height: 1.5; margin: 0; max-width: 58ch; }
+.rs-band__points { list-style: none; padding: 0; margin: 1.1rem 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; }
+.rs-band__points li { position: relative; padding-left: 1.55rem; font-weight: 600; font-size: 0.95rem; color: var(--text); }
+.rs-band__points li::before { content: ""; position: absolute; left: 0.15rem; top: 0.42em; width: 0.72rem; height: 0.38rem;
+  border-left: 2.5px solid var(--amber); border-bottom: 2.5px solid var(--amber); transform: rotate(-45deg); }
+.rs-band .btn { max-width: 100%; }
+.rs-band__sheet { min-width: 0; }
+.rs-sheet { background: #F4F5F7; color: #1A1F27; border-radius: 6px; padding: 1.1rem 1.15rem 0.95rem; max-width: 340px; margin-inline: auto;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45); font-size: 0.84rem; line-height: 1.3; }
+.rs-sheet__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-family: var(--font-display);
+  text-transform: uppercase; letter-spacing: 0.04em; font-size: 1rem; padding-bottom: 0.55rem; margin-bottom: 0.45rem; border-bottom: 3px solid var(--amber); }
+.rs-sheet__row, .rs-sheet__total { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.rs-sheet__row { padding: 0.45rem 0; border-bottom: 1px solid rgba(26,31,39,0.12); }
+.rs-sheet__row i, .rs-sheet__total i { display: block; height: 0.62rem; width: 3.4rem; border-radius: 2px; background: rgba(26,31,39,0.22); flex-shrink: 0; }
+.rs-sheet__total { margin-top: 0.65rem; padding: 0.6rem 0.7rem; background: #11140C; color: #fff; font-weight: 700; border-radius: 4px; }
+.rs-sheet__total i { background: var(--amber); width: 4.2rem; }
+.rs-sheet__foot { margin-top: 0.6rem; font-size: 0.74rem; color: #55606C; letter-spacing: 0.03em; }
+@media (max-width: 640px) {
+  .rs-band__sheet { display: none; } /* phones: keep the band short, the copy carries it */
+  .rs-band p { font-size: var(--fs-body); }
+  .rs-band__points { flex-direction: column; gap: 0.4rem; margin: 0.9rem 0 1.25rem; }
+  .rs-band .btn { width: 100%; white-space: normal; justify-content: center; text-align: center; }
+}
+/* one-line hook under the home hero buttons */
+.hero__hook { display: flex; align-items: flex-start; gap: 0.5rem; margin: 1rem 0 0; font-size: 1rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+.hero__hook svg { width: 17px; height: 17px; color: var(--amber); flex-shrink: 0; margin-top: 0.18em; }
+.hero__hook strong { color: var(--amber); font-weight: 700; }
+/* contact page hero: the three steps replace the lead paragraph */
+.rs-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; max-width: 720px; }
+@media (min-width: 760px) { .rs-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; max-width: 940px; } }
+.rs-steps li { display: flex; align-items: flex-start; gap: 0.65rem; font-size: var(--fs-body); font-weight: 500; color: var(--text); line-height: 1.4; }
+.rs-steps b { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: var(--amber); color: #11140C; font-size: 0.85rem; font-weight: 800; flex-shrink: 0; }
+.opt { color: var(--faint); font-weight: 400; font-size: 0.85em; }
+/* inner pages on phones: less empty space before the content and the form */
+@media (max-width: 640px) {
+  .page-hero { padding-top: calc(var(--header-h) + 2rem); padding-bottom: 2.25rem; }
+  .section--after-hero { padding-top: 1.75rem; }
+}
+/* sticky bar: the rate sheet side gets the room its label needs */
+.sticky-bar .sticky-bar__call { flex: 0.8; }
+.sticky-bar .sticky-bar__quote { flex: 1.2; font-size: 0.82rem; }
+/* desktop header between 1080 and 1200px: tighter spacing so the longer button label fits */
+@media (min-width: 1080px) and (max-width: 1199.98px) {
+  .nav { gap: 0; }
+  .nav a { padding-inline: 0.55rem; }
+  .nav a::after { left: 0.55rem; right: 0.55rem; }
+  .header-cta { gap: 0.7rem; }
 }
 
 /* ---------- Service cards ---------- */
@@ -668,7 +747,9 @@ body.menu-open .mobile-menu nav a:nth-child(5) { transition-delay: 0.36s; }
 .cta-band .inner { display: grid; gap: 2rem; align-items: center; grid-template-columns: 1fr; }
 @media (min-width: 880px) { .cta-band .inner { grid-template-columns: 1.4fr 1fr; } }
 .cta-band h2 { margin-bottom: 1rem; }
+.cta-band .inner > * { min-width: 0; } /* a long button must not widen the band on phones */
 .cta-band .actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+@media (min-width: 880px) { .cta-band .book-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* four across was too tight in this column */
 @media (min-width: 880px) { .cta-band .actions { justify-content: flex-end; } }
 
 /* ---------- Page hero (interior) ---------- */
@@ -690,13 +771,17 @@ body.menu-open .mobile-menu nav a:nth-child(5) { transition-delay: 0.36s; }
 .breadcrumb a:hover { color: var(--amber); }
 .breadcrumb span { color: var(--faint); }
 .page-hero h1 { font-size: clamp(2.6rem, 1.6rem + 5vw, 5.5rem); margin-bottom: 1.25rem; }
-.page-hero p { max-width: 620px; }
+.page-hero p { max-width: 720px; }
 
 /* ---------- Service detail rows ---------- */
 .svc-row { display: grid; gap: clamp(1.5rem, 4vw, 4rem); grid-template-columns: 1fr; align-items: center; }
 @media (min-width: 900px) { .svc-row { grid-template-columns: 1fr 1fr; } .svc-row.is-reverse .svc-row__media { order: 2; } }
 .svc-row + .svc-row { margin-top: clamp(3rem, 5vw, 5.5rem); padding-top: clamp(3rem, 5vw, 5.5rem); border-top: 1px solid var(--line); }
 .svc-row__num { font-family: var(--font-display); font-size: 1rem; color: var(--amber); letter-spacing: 0.1em; margin-bottom: 1rem; }
+/* phones: grid children may shrink and long buttons wrap, so the page never scrolls sideways (services page did) */
+.svc-row > * { min-width: 0; }
+@media (max-width: 640px) { .btn { white-space: normal; text-align: center; } }
+@media (max-width: 480px) { .btn--lg { padding: 1.05rem 1.1rem; font-size: 0.95rem; letter-spacing: 0.03em; } } /* keeps "Get an Instant Rate Sheet" on one line from 360px */
 
 /* ---------- Accordion (FAQ) ---------- */
 .accordion { border-top: 1px solid var(--line); }
@@ -941,10 +1026,10 @@ body.menu-open .mobile-menu nav a:nth-child(5) { transition-delay: 0.36s; }
 .sticky-bar__call { background: var(--ink); color: var(--text); }
 .sticky-bar__call svg { color: var(--amber); }
 .sticky-bar__quote { background: var(--amber); color: #11140C; }
-@media (min-width: 1024px) { .sticky-bar { display: none; } }
+@media (min-width: 1080px) { .sticky-bar { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sticky-bar { transition: none; } }
 /* keep the footer legible above the bar on phones */
-@media (max-width: 1023.98px) { .site-footer { padding-bottom: calc(3.6rem + env(safe-area-inset-bottom)); } }
+@media (max-width: 1079.98px) { .site-footer { padding-bottom: calc(3.6rem + env(safe-area-inset-bottom)); } }
 
 /* ---------- Service directory (compact 12-card index) ---------- */
 .svc-index { display: grid; gap: 1px; grid-template-columns: 1fr; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }

@@ -465,7 +465,7 @@
       "dundas": "Hamilton", "waterdown": "Hamilton", "binbrook": "Hamilton",
       "kitchener": "Kitchener", "waterloo": "Waterloo", "cambridge": "Cambridge", "guelph": "Guelph",
       "niagara falls": "Niagara Falls", "st catharines": "St. Catharines", "saint catharines": "St. Catharines",
-      "welland": "Welland", "grimsby": "Grimsby"
+      "welland": "Welland", "thorold": "Thorold", "grimsby": "Grimsby"
     };
     // Postal FSA prefixes → serviced municipality.
     var AREA_FSA = {
@@ -474,14 +474,14 @@
       L1M:"Whitby",L1N:"Whitby",L1P:"Whitby",L1R:"Whitby",
       L1G:"Oshawa",L1H:"Oshawa",L1J:"Oshawa",L1K:"Oshawa",L1L:"Oshawa",
       L1B:"Clarington",L1C:"Clarington",L1E:"Clarington",
-      L3P:"Markham",L3R:"Markham",L3S:"Markham",L6B:"Markham",L6C:"Markham",L6E:"Markham",L6G:"Markham",
+      L3P:"Markham",L3R:"Markham",L3S:"Markham",L3T:"Markham",L6B:"Markham",L6C:"Markham",L6E:"Markham",L6G:"Markham",
       L4J:"Vaughan",L4K:"Vaughan",L4L:"Vaughan",L4H:"Vaughan",L6A:"Vaughan",
       L4B:"Richmond Hill",L4C:"Richmond Hill",L4E:"Richmond Hill",L4S:"Richmond Hill",
       L4G:"Aurora",L3X:"Newmarket",L3Y:"Newmarket",L4A:"Whitchurch-Stouffville",
       L4T:"Mississauga",L4V:"Mississauga",L4W:"Mississauga",L4X:"Mississauga",L4Y:"Mississauga",L4Z:"Mississauga",
       L5A:"Mississauga",L5B:"Mississauga",L5C:"Mississauga",L5E:"Mississauga",L5G:"Mississauga",L5H:"Mississauga",
       L5J:"Mississauga",L5K:"Mississauga",L5L:"Mississauga",L5M:"Mississauga",L5N:"Mississauga",L5R:"Mississauga",
-      L5S:"Mississauga",L5T:"Mississauga",L5V:"Mississauga",L5W:"Mississauga",
+      L5P:"Mississauga",L5S:"Mississauga",L5T:"Mississauga",L5V:"Mississauga",L5W:"Mississauga",
       L6P:"Brampton",L6R:"Brampton",L6S:"Brampton",L6T:"Brampton",L6V:"Brampton",L6W:"Brampton",
       L6X:"Brampton",L6Y:"Brampton",L6Z:"Brampton",L7A:"Brampton",
       L7C:"Caledon",L7E:"Caledon",L7K:"Caledon",
@@ -495,11 +495,11 @@
       N2A:"Kitchener",N2B:"Kitchener",N2C:"Kitchener",N2E:"Kitchener",N2G:"Kitchener",N2H:"Kitchener",
       N2K:"Kitchener",N2M:"Kitchener",N2N:"Kitchener",N2P:"Kitchener",N2R:"Kitchener",
       N2J:"Waterloo",N2L:"Waterloo",N2T:"Waterloo",N2V:"Waterloo",
-      N1R:"Cambridge",N1S:"Cambridge",N1T:"Cambridge",N3C:"Cambridge",N3E:"Cambridge",N3H:"Cambridge",
+      N1P:"Cambridge",N1R:"Cambridge",N1S:"Cambridge",N1T:"Cambridge",N3C:"Cambridge",N3E:"Cambridge",N3H:"Cambridge",
       N1C:"Guelph",N1E:"Guelph",N1G:"Guelph",N1H:"Guelph",N1K:"Guelph",N1L:"Guelph",
       L2E:"Niagara Falls",L2G:"Niagara Falls",L2H:"Niagara Falls",L2J:"Niagara Falls",
       L2M:"St. Catharines",L2N:"St. Catharines",L2P:"St. Catharines",L2R:"St. Catharines",
-      L2S:"St. Catharines",L2T:"St. Catharines",L2V:"St. Catharines",L2W:"St. Catharines",
+      L2S:"St. Catharines",L2T:"St. Catharines",L2V:"Thorold",L2W:"St. Catharines",
       L3B:"Welland",L3C:"Welland",L3M:"Grimsby"
     };
     // Toronto FSAs by first two characters.
@@ -534,7 +534,7 @@
       var icon, html;
       if (res.yes) {
         icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>';
-        html = "<strong>Yes — we service " + res.city + ".</strong> <a href=\"contact.html\">Request a quote</a> or call <a href=\"tel:+18884824504\">1-888-482-4504</a> for 24/7 dispatch.";
+        html = "<strong>Yes — we service " + res.city + ".</strong> <a href=\"contact.html\">Get an instant rate sheet</a> or call <a href=\"tel:+18884824504\">1-888-482-4504</a> for 24/7 dispatch.";
       } else {
         icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
         html = "<strong>Contact us to confirm.</strong> We regularly mobilize across Southern Ontario" + (res.near ? " and may already cover your area" : "") + " — call <a href=\"tel:+18884824504\">1-888-482-4504</a> and we'll give you a straight answer.";

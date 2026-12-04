@@ -36,7 +36,7 @@
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="assets/img/gallery/hero-truck-boom.jpg" fetchpriority="high" />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261013a" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203a" />
   <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 
   <script type="application/ld+json">
@@ -99,7 +99,7 @@
           <span>24/7 Dispatch</span>
           <a href="tel:+18884824504">1-888-482-4504</a>
         </span>
-        <a class="btn" href="contact.html">Request a Quote</a>
+        <a class="btn" href="contact.html">Instant Rate Sheet</a>
       </div>
       <a class="header-call" href="tel:+18884824504" aria-label="Call AMG Hydrovac, 24/7 dispatch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
       <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -119,14 +119,14 @@
     </nav>
     <div class="mobile-menu-footer">
       <a class="mobile-menu-phone" href="tel:+18884824504">1-888-482-4504</a>
-      <a class="btn btn--lg" href="contact.html">Request a Quote</a>
+      <a class="btn btn--lg" href="contact.html">Get an Instant Rate Sheet</a>
     </div>
   </div>
 
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero hero--photo">
-      <div class="hero__bg" data-parallax="0.12"><img class="hero__photo" src="assets/img/gallery/hero-truck-boom.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async" /></div>
+      <div class="hero__bg" data-parallax="0.12"><img class="hero__photo" src="assets/img/gallery/hero-truck-boom.jpg" alt="AMG Hydrovac truck with the boom extended to a crew member excavating on a job site" fetchpriority="high" decoding="async" /></div>
       <div class="hero__grid"></div>
       <canvas class="hero__canvas" aria-hidden="true"></canvas>
       <div class="hero__noise" aria-hidden="true"></div>
@@ -150,11 +150,12 @@
         </p>
         <div class="hero__actions">
           <a class="btn btn--lg" href="contact.html">
-            Request a Quote
+            Get an Instant Rate Sheet
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn btn--ghost btn--lg" href="tel:+18884824504">Call 1-888-482-4504 · 24/7</a>
         </div>
+        <p class="hero__hook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span><strong>Your rates on screen in about a minute.</strong> No waiting for a callback.</span></p>
 
         <div class="hero__stats">
           <div class="hero__stat">
@@ -209,6 +210,35 @@
       </div>
     </section>
 
+    <!-- ============ INSTANT RATE SHEET ============ -->
+    <section class="section--tight rs-section">
+      <div class="container">
+        <div class="rs-band">
+          <div class="rs-band__copy">
+            <span class="rs-band__tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Instant Rate Sheet</span>
+            <h2>Your Rates on Screen in About a Minute</h2>
+            <p>No waiting for a callback. Answer a few questions and your rate sheet appears right away: your rate, the minimum per dispatch, travel and disposal.</p>
+            <ul class="rs-band__points">
+              <li>About a minute to fill in</li>
+              <li>PDF to keep, emailed to you</li>
+              <li>We follow up the same business day</li>
+            </ul>
+            <a class="btn btn--lg" href="contact.html">Get My Instant Rate Sheet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="rs-band__sheet" aria-hidden="true">
+            <div class="rs-sheet">
+              <div class="rs-sheet__head"><span>AMG Hydrovac</span><span>Rate Sheet</span></div>
+              <div class="rs-sheet__row"><span>Your rate</span><i></i></div>
+              <div class="rs-sheet__row"><span>Minimum per dispatch</span><i></i></div>
+              <div class="rs-sheet__row"><span>Travel</span><i></i></div>
+              <div class="rs-sheet__row"><span>Disposal, per load</span><i></i></div>
+              <div class="rs-sheet__total"><span>Your minimum, with HST</span><i></i></div>
+              <div class="rs-sheet__foot">On screen &middot; PDF &middot; emailed to you</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <!-- ============ INTRO SPLIT ============ -->
     <section class="section">
       <div class="container split">
@@ -322,12 +352,12 @@
           <div class="step reveal" data-delay="1">
             <div class="step__num">01</div>
             <h4>Locate &amp; Plan</h4>
-            <p>We confirm Ontario One Call tickets, add private locates and review the dig plan with your supervisor.</p>
+            <p>We confirm Ontario One Call tickets, arrange private locates where they are needed and review the dig plan with your supervisor.</p>
           </div>
           <div class="step reveal" data-delay="2">
             <div class="step__num">02</div>
             <h4>Set Up Safe</h4>
-            <p>Traffic control, hoarding and ground protection go in before a single hose is charged.</p>
+            <p>The truck is staged where it works for your site and the locate marks are checked against the ticket before any digging starts. Traffic control and permits are settled with you when you book.</p>
           </div>
           <div class="step reveal" data-delay="3">
             <div class="step__num">03</div>
@@ -348,7 +378,7 @@
       <div class="container split">
         <div class="reveal" data-reveal="left">
           <div class="media-frame">
-            <img src="assets/img/gallery/potholing-boulevard.jpg" alt="AMG operator in a hard hat and hi-vis working the hydrovac wand in a boulevard pothole, the AMG Hydrovac truck parked at the curb behind him" loading="lazy" decoding="async" />
+            <img src="assets/img/gallery/potholing-boulevard.jpg" alt="AMG operator in a hard hat and hi-vis working the hydrovac wand in a boulevard pothole, an AMG Hydrovac truck parked at the curb behind him" loading="lazy" decoding="async" />
             <span class="media-frame__label">Boulevard pothole · full PPE, truck at the curb</span>
           </div>
         </div>
@@ -521,35 +551,6 @@
       </div>
     </section>
 
-    <!-- ============ TESTIMONIALS (BUILT, DISABLED — DO NOT ENABLE WITH FAKE CONTENT) ============
-         HOW TO ENABLE, once you have real, permission-granted client quotes:
-           1. Replace the placeholder text below with the real quote, name, role and company.
-           2. Duplicate the <article class="quote"> block for each testimonial (3 works best).
-           3. Remove this outer comment wrapper (the lines with the arrows) so the section renders.
-           4. The CSS (.quotes / .quote) already exists in styles.css — nothing else to change.
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head is-centered">
-          <span class="eyebrow is-centered">What Clients Say</span>
-          <h2>Trusted on Real Sites</h2>
-        </div>
-        <div class="quotes">
-          <article class="quote reveal" data-delay="1">
-            <div class="quote__mark">&ldquo;</div>
-            <p>REAL CLIENT QUOTE GOES HERE.</p>
-            <div class="quote__who">
-              <div class="quote__avatar">XX</div>
-              <div>
-                <div class="quote__name">Full Name</div>
-                <div class="quote__role">Role, Company</div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-    ============ END TESTIMONIALS ============ -->
 
     <!-- ============ CTA BAND ============ -->
     <section class="section cta-band">
@@ -557,14 +558,14 @@
       <div class="container inner">
         <div class="reveal">
           <span class="eyebrow">Ready When You Are</span>
-          <h2 class="mt-sm">Get a Quote on Your Next Dig</h2>
-          <p class="lead">Tell us the site, the scope and the timeline. You&rsquo;ll hear back the same business day with a clear scope and price.</p>
+          <h2 class="mt-sm">Get Your Instant Rate Sheet</h2>
+          <p class="lead">Fill in a short form and your rate sheet appears on the page right away, with a PDF to keep: rates, minimum, travel and disposal. Prefer to talk? Dispatch is answered 24/7.</p>
         </div>
         <div class="actions reveal" data-delay="2">
-          <a class="btn btn--lg" href="contact.html">Request a Quote
+          <a class="btn btn--lg" href="contact.html">Get an Instant Rate Sheet
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <div class="book-row" aria-label="Book by phone, text, WhatsApp or email"><a class="book-btn" href="tel:+18884824504"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a><a class="book-btn" href="sms:+14373311609?&body=Hi%20AMG%20Hydrovac%2C%20I%20would%20like%20to%20book%20hydrovac%20work.%20Site%20address%3A%20___%20%2F%20Service%20needed%3A%20___%20%2F%20When%3A%20___"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Text</span></a><a class="book-btn" href="https://wa.me/14373311609?text=Hi%20AMG%20Hydrovac%2C%20I%20would%20like%20to%20book%20hydrovac%20work.%20Site%20address%3A%20___%20%2F%20Service%20needed%3A%20___%20%2F%20When%3A%20___" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>WhatsApp</span></a><a class="book-btn" href="mailto:quotes@amghydrovac.ca?subject=Booking%20request"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><span>Email</span></a></div>
+          <div class="book-row" role="group" aria-label="Book by phone, text, WhatsApp or email"><a class="book-btn" href="tel:+18884824504"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a><a class="book-btn" href="sms:+14373311609?&body=Hi%20AMG%20Hydrovac%2C%20I%20would%20like%20to%20book%20hydrovac%20work.%20Site%20address%3A%20___%20%2F%20Service%20needed%3A%20___%20%2F%20When%3A%20___"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Text</span></a><a class="book-btn" href="https://wa.me/14373311609?text=Hi%20AMG%20Hydrovac%2C%20I%20would%20like%20to%20book%20hydrovac%20work.%20Site%20address%3A%20___%20%2F%20Service%20needed%3A%20___%20%2F%20When%3A%20___" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>WhatsApp</span></a><a class="book-btn" href="mailto:quotes@amghydrovac.ca?subject=Booking%20request"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><span>Email</span></a></div>
         </div>
       </div>
     </section>
@@ -609,7 +610,7 @@
             <li><a href="services.html#pricing">How Pricing Works</a></li>
             <li><a href="about.html#safety">Safety</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a href="contact.html">Request a Quote</a></li>
+            <li><a href="contact.html">Instant Rate Sheet</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -638,9 +639,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
       Call 24/7
     </a>
-    <a class="sticky-bar__quote" href="contact.html">Get a Quote</a>
+    <a class="sticky-bar__quote" href="contact.html">Instant Rate Sheet</a>
   </nav>
 
-  <script src="assets/js/main.js?v=20261013a" defer></script>
+  <script src="assets/js/main.js?v=20261203a" defer></script>
 </body>
 </html>
