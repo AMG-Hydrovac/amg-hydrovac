@@ -266,8 +266,8 @@
             fields.sheet_id = form.__estimate.id; fields.sheet_date = form.__estimate.date;
             fetch("/.netlify/functions/send-rate-sheet", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(fields) })
               .then(function (r) { return r.ok ? r.json() : null; })
-              .then(function (d) { var el = document.getElementById("estimate-email"); if (el && d && d.ok) el.textContent = "We also emailed this rate sheet to " + fields.email + " with the PDF attached."; })
-              .catch(function () { /* email is a bonus, the sheet is on screen */ });
+              .then(function (d) { var el = document.getElementById("estimate-email"); if (el) el.textContent = (d && d.ok) ? "We also emailed this rate sheet to " + fields.email + " with the PDF attached." : "We could not email your copy just now. Use Download PDF above, or call or text us and we will send it."; })
+              .catch(function () { var el = document.getElementById("estimate-email"); if (el) el.textContent = "We could not email your copy just now. Use Download PDF above, or call or text us and we will send it."; });
           } catch (err) { /* ignore */ }
         }
         // Move focus to the confirmation so keyboard/screen-reader users hear it.
@@ -277,7 +277,7 @@
       }
     }
     function showError(btn, msg) {
-      if (btn) { btn.disabled = false; btn.textContent = "Get My Rate Sheet"; }
+      if (btn) { btn.disabled = false; btn.textContent = "Get My Instant Rate Sheet"; }
       if (errorEl) {
         errorEl.textContent = msg || "Sorry — something went wrong sending your request. Please call 1-888-482-4504 or email quotes@amghydrovac.ca.";
         errorEl.classList.add("show");

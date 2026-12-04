@@ -220,7 +220,7 @@
           text("A", M + 18, H - 60, 38, anton, DARK);
           text("AMG HYDROVAC", M + 74, H - 44, 24, anton, WHITE);
           text("NON-DESTRUCTIVE HYDRO EXCAVATION", M + 74, H - 60, 7.5, bold, AMBER, { characterSpacing: 1.6 });
-          textRight("PERSONALIZED RATE SHEET", R, H - 36, 15, anton, WHITE);
+          textRight("RATE SHEET", R, H - 36, 15, anton, WHITE);
           textRight("1-888-482-4504  ·  quotes@amghydrovac.ca  ·  amghydrovac.ca", R, H - 56, 8.5, helv, rgb(0.9, 0.91, 0.92));
 
           var y = H - 112;

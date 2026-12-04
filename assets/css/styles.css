@@ -200,7 +200,7 @@ strong { color: var(--text); font-weight: 600; }
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
   white-space: nowrap;
 }
-.btn svg { width: 18px; height: 18px; transition: transform 0.3s var(--ease); }
+.btn svg { width: 18px; height: 18px; flex-shrink: 0; transition: transform 0.3s var(--ease); }
 .btn:hover { background: var(--amber-600); transform: translateY(-2px); box-shadow: var(--shadow-amber); }
 .btn:hover svg { transform: translateX(4px); }
 .btn:active { transform: translateY(0); }
@@ -278,7 +278,7 @@ strong { color: var(--text); font-weight: 600; }
 .header-cta { display: none; align-items: center; gap: 1rem; flex-shrink: 0; }
 @media (min-width: 1080px) { .header-cta { display: flex; } }
 .header-phone { display: flex; flex-direction: column; line-height: 1.1; text-align: right; }
-.header-phone span { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); }
+.header-phone span { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 .header-phone a { font-family: var(--font-display); font-size: 1.1rem; color: var(--text); }
 .header-phone a:hover { color: var(--amber); }
 
@@ -304,6 +304,8 @@ strong { color: var(--text); font-weight: 600; }
 .menu-toggle { flex-shrink: 0; }
 @media (max-width: 374px) {
   .header-inner { gap: 0.75rem; }
+  .header-call { margin-right: -0.5rem; }
+  .hero h1 { font-size: 2.75rem; } /* "Across the GTA —" stays on one line at 360px */
   .brand-sub { display: none; } /* the tracked sub-line is the widest brand line; keeps the call + menu buttons unclipped at 320px */
 }
 
@@ -319,6 +321,7 @@ strong { color: var(--text); font-weight: 600; }
 .form-callout--book { padding: 1rem 1.1rem 1.1rem; }
 .form-callout--book p { margin: 0; }
 .form-callout--book .book-row { margin-top: 0.85rem; }
+@media (min-width: 960px) { .form-callout--book .book-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* four across was too tight in the form column */
 .form-callout--book .book-btn { background: rgba(14,17,22,0.55); text-decoration: none; }
 .form-callout--book .book-btn:hover { color: var(--text); }
 .form-callout--book .book-btn:hover { background: rgba(14,17,22,0.8); }
@@ -378,7 +381,7 @@ body.menu-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rota
 
 /* Mobile menu overlay */
 .mobile-menu {
-  position: fixed; inset: 0; z-index: 90;
+  position: fixed; inset: 0; z-index: 90; overflow-y: auto;
   background: var(--ink);
   display: flex; flex-direction: column;
   padding: calc(var(--header-h) + 1rem) var(--gutter) 2rem;
@@ -458,7 +461,7 @@ body.menu-open .mobile-menu nav a:nth-child(5) { transition-delay: 0.36s; }
    lead and both buttons sit above the fold on laptop screens (Dec 2026; was 104px at 1366x768).
    The media blocks use .hero .x selectors because the base rules for those classes come later in this file. */
 @media (min-width: 640px) {
-  .hero h1 { font-size: clamp(2.9rem, min(1.6rem + 6vw, 11vh), 6.5rem); }
+  .hero h1 { font-size: clamp(2.9rem, min(1.6rem + 6vw, 11vh), 5.9rem); }
 }
 @media (min-width: 1024px) and (max-height: 860px) {
   .hero .hero__inner { padding-block: 2.25rem 2.5rem; }
@@ -556,7 +559,8 @@ body.menu-open .mobile-menu nav a:nth-child(5) { transition-delay: 0.36s; }
 .rs-sheet__row { padding: 0.45rem 0; border-bottom: 1px solid rgba(26,31,39,0.12); }
 .rs-sheet__row i, .rs-sheet__total i { display: block; height: 0.62rem; width: 3.4rem; border-radius: 2px; background: rgba(26,31,39,0.22); flex-shrink: 0; }
 .rs-sheet__total { margin-top: 0.65rem; padding: 0.6rem 0.7rem; background: #11140C; color: #fff; font-weight: 700; border-radius: 4px; }
-.rs-sheet__total i { background: var(--amber); width: 4.2rem; }
+.rs-sheet__total { gap: 0.5rem; font-size: 0.78rem; }
+.rs-sheet__total i { background: var(--amber); width: 2.6rem; }
 .rs-sheet__foot { margin-top: 0.6rem; font-size: 0.74rem; color: #55606C; letter-spacing: 0.03em; }
 @media (max-width: 640px) {
   .rs-band__sheet { display: none; } /* phones: keep the band short, the copy carries it */
@@ -577,12 +581,22 @@ body.menu-open .mobile-menu nav a:nth-child(5) { transition-delay: 0.36s; }
 .opt { color: var(--faint); font-weight: 400; font-size: 0.85em; }
 /* inner pages on phones: less empty space before the content and the form */
 @media (max-width: 640px) {
-  .page-hero { padding-top: calc(var(--header-h) + 2rem); padding-bottom: 2.25rem; }
-  .section--after-hero { padding-top: 1.75rem; }
+  main .page-hero { padding-top: calc(var(--header-h) + 2rem); padding-bottom: 2.25rem; } /* "main" because the base .page-hero rule comes later in this file */
+  main .section--after-hero { padding-top: 1.75rem; }
 }
 /* sticky bar: the rate sheet side gets the room its label needs */
 .sticky-bar .sticky-bar__call { flex: 0.8; }
 .sticky-bar .sticky-bar__quote { flex: 1.2; font-size: 0.82rem; }
+/* emergency page: the call half leads */
+.sticky-bar--call-first .sticky-bar__call { flex: 1.2; background: var(--amber); color: #11140C; }
+.sticky-bar--call-first .sticky-bar__call svg { color: #11140C; }
+.sticky-bar--call-first .sticky-bar__quote { flex: 0.8; background: var(--ink); color: var(--text); }
+/* phones: keep "Get My Instant Rate Sheet" on one line in the band and on the form */
+@media (max-width: 480px) {
+  .rs-band { padding: 1.1rem; }
+  .rs-band .btn, #quote-form .btn--block { font-size: 0.9rem; padding-inline: 0.75rem; }
+  .rs-band .btn svg, #quote-form .btn--block svg { display: none; }
+}
 /* desktop header between 1080 and 1200px: tighter spacing so the longer button label fits */
 @media (min-width: 1080px) and (max-width: 1199.98px) {
   .nav { gap: 0; }
@@ -934,7 +948,8 @@ body.menu-open .mobile-menu nav a:nth-child(5) { transition-delay: 0.36s; }
 .g-item .g-ph svg { position: absolute; inset: 0; margin: auto; width: 34%; max-width: 130px; color: rgba(245,166,35,0.45); }
 
 /* Lightbox (native dialog) */
-.lightbox { border: 0; padding: 0; background: transparent; max-width: min(94vw, 1100px); width: auto; }
+.lightbox { border: 0; padding: 0; margin: auto; background: transparent; max-width: min(94vw, 1100px); width: auto; }
+.lightbox__inner img { max-width: min(94vw, 1100px); }
 .lightbox::backdrop { background: rgba(5, 7, 10, 0.92); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .lightbox__inner { position: relative; display: flex; flex-direction: column; gap: 0.9rem; }
 .lightbox__inner img {
