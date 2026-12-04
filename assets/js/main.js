@@ -360,35 +360,52 @@
     window.addEventListener("scroll", onStickyScroll, { passive: true });
   }
 
-  /* ---------- Google Ads: phone-tap tracking (every tel: link) ---------- */
-  // Counts a tap on a tel: link, not a completed call, so the matching Google Ads action
-  // ("Website phone tap (tel link)") is Secondary. Delegated on document so it also covers
-  // the links the service-area checker injects after load.
+  /* ---------- Google Ads: contact-tap tracking (phone, text, WhatsApp and email links) ---------- */
+  // Each counts a tap on a link, not a completed call or a sent message, so both Google Ads
+  // actions are Secondary: "Website phone tap (tel link)" for every tel: link, and "Website
+  // message tap (text, WhatsApp, email)" for every sms: and WhatsApp link plus mailto: links
+  // to the two enquiry inboxes. The general, billing and privacy addresses are not enquiries
+  // and are not counted. Delegated on document so it also covers the links the service-area
+  // checker injects after load. One event per kind per visit.
   var PHONE_TAP_SEND_TO = "AW-18297054824/Osl_CPT9wpEdEOjM25RE";
-  var PHONE_TAP_KEY = "amgPhoneTapAt";
-  var PHONE_TAP_GAP = 30 * 60 * 1000;
-  var phoneTapAt = 0; // in-memory fallback when sessionStorage is unavailable
-  function phoneTapLast() {
-    var stored = 0;
-    try { stored = parseInt(window.sessionStorage.getItem(PHONE_TAP_KEY), 10) || 0; } catch (err) { stored = 0; }
-    return Math.max(phoneTapAt, stored);
+  var MESSAGE_TAP_SEND_TO = "AW-18297054824/y07WCI6d-cQdEOjM25RE";
+  var TAP_GAP = 30 * 60 * 1000;
+  var ENQUIRY_INBOXES = ["quotes@amghydrovac.ca", "dispatch@amghydrovac.ca"];
+  var tapMemory = {}; // in-memory fallback when sessionStorage is unavailable
+  function tapKind(href) {
+    href = (href || "").toLowerCase();
+    if (href.indexOf("tel:") === 0) return "phone";
+    if (href.indexOf("sms:") === 0) return "message";
+    if (href.indexOf("https://wa.me/") === 0 || href.indexOf("https://api.whatsapp.com/") === 0 || href.indexOf("whatsapp:") === 0) return "message";
+    if (href.indexOf("mailto:") === 0) {
+      var to = href.slice(7).split("?")[0];
+      return ENQUIRY_INBOXES.indexOf(to) !== -1 ? "message" : "";
+    }
+    return "";
   }
-  function phoneTapRemember(now) {
-    phoneTapAt = now;
-    try { window.sessionStorage.setItem(PHONE_TAP_KEY, String(now)); } catch (err) { /* private mode: memory only */ }
+  function tapLast(key) {
+    var stored = 0;
+    try { stored = parseInt(window.sessionStorage.getItem(key), 10) || 0; } catch (err) { stored = 0; }
+    return Math.max(tapMemory[key] || 0, stored);
+  }
+  function tapRemember(key, now) {
+    tapMemory[key] = now;
+    try { window.sessionStorage.setItem(key, String(now)); } catch (err) { /* private mode: memory only */ }
   }
   document.addEventListener("click", function (e) {
     // The tapped node can be the <svg> icon or text inside the link.
     var el = e.target;
     while (el && el !== document && !(el.tagName && el.tagName.toLowerCase() === "a")) el = el.parentNode;
     if (!el || el === document) return;
-    if ((el.getAttribute("href") || "").toLowerCase().indexOf("tel:") !== 0) return;
+    var kind = tapKind(el.getAttribute("href"));
+    if (!kind) return;
     if (typeof gtag !== "function") return;
+    var key = kind === "phone" ? "amgPhoneTapAt" : "amgMessageTapAt";
     var now = Date.now();
-    var last = phoneTapLast();
-    if (last && now - last < PHONE_TAP_GAP) return; // one event per visit
-    phoneTapRemember(now);
-    gtag("event", "conversion", { send_to: PHONE_TAP_SEND_TO });
+    var last = tapLast(key);
+    if (last && now - last < TAP_GAP) return; // one event per kind per visit
+    tapRemember(key, now);
+    gtag("event", "conversion", { send_to: kind === "phone" ? PHONE_TAP_SEND_TO : MESSAGE_TAP_SEND_TO });
   }, true);
 
   /* ---------- Photo gallery lightbox (native <dialog>) ---------- */
