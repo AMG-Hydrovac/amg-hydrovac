@@ -277,7 +277,7 @@
           para("Call 1-888-482-4504 (24/7), text or WhatsApp 437-331-1609, or email quotes@amghydrovac.ca with this sheet number.", M, y, 8.8, helv, BODY, R - M);
 
           page.drawRectangle({ x: 0, y: 0, width: W, height: 40, color: INK });
-          var foot1 = "$5M general liability  ·  $1M limited pollution  ·  $2M auto  ·  WSIB registered  ·  certificate of insurance on request";
+          var foot1 = "$10M general liability  ·  $5M pollution liability  ·  $2M auto  ·  WSIB registered  ·  certificate of insurance on request";
           var foot2 = "13575993 Canada Inc. o/a AMG Hydrovac  ·  HST 761843507RT0001  ·  Dig safe. Dig once.";
           text(foot1, (W - helv.widthOfTextAtSize(foot1, 7.8)) / 2, 23, 7.8, helv, rgb(0.9, 0.91, 0.92));
           text(foot2, (W - helv.widthOfTextAtSize(foot2, 7.8)) / 2, 10, 7.8, helv, rgb(0.78, 0.8, 0.82));

@@ -84,7 +84,7 @@ function emailHtml(e) {
     "</td></tr>" +
     '<tr><td style="padding:18px 28px 26px;border-top:1px solid #eeeeee;">' +
     '<p style="margin:0;font-size:15px;line-height:1.6;">Tamim Amem<br><span style="color:#6b7280;">Owner, AMG Hydrovac</span><br><a href="https://amghydrovac.ca" style="color:#b45309;text-decoration:none;">amghydrovac.ca</a> · 24/7 dispatch <a href="tel:+18884824504" style="color:#1a1a1a;text-decoration:none;">1-888-482-4504</a></p>' +
-    '<p style="margin:14px 0 0;font-size:12px;line-height:1.5;color:#9ca3af;">13575993 Canada Inc. o/a AMG Hydrovac · $5M general liability · WSIB registered. Just reply to this email if anything on the sheet needs a second look.</p>' +
+    '<p style="margin:14px 0 0;font-size:12px;line-height:1.5;color:#9ca3af;">13575993 Canada Inc. o/a AMG Hydrovac · $10M general liability · $5M pollution liability · WSIB registered. Just reply to this email if anything on the sheet needs a second look.</p>' +
     "</td></tr></table></td></tr></table></body></html>";
 }
 
@@ -95,7 +95,7 @@ function emailText(e) {
     "YOUR MINIMUM DISPATCH · RATE SHEET " + e.id + "\n" + lines.join("\n") + "\n  Subtotal: " + money(e.subtotal) + "\n  HST (13%): " + money(e.hst) + "\n  Minimum dispatch total: " + money(e.total) + "\n\n" +
     "Everything else on the sheet is charged only if the job needs it. Rates are valid for 30 days.\n\n" +
     "Ready to book? Send the site address, what we are digging or cleaning, and the date you need.\nCall 1-888-482-4504 (24/7) · Text or WhatsApp 437-331-1609 · or reply to this email.\n\n" +
-    "Tamim Amem\nOwner, AMG Hydrovac\namghydrovac.ca\n\n13575993 Canada Inc. o/a AMG Hydrovac · $5M general liability · WSIB registered\n";
+    "Tamim Amem\nOwner, AMG Hydrovac\namghydrovac.ca\n\n13575993 Canada Inc. o/a AMG Hydrovac · $10M general liability · $5M pollution liability · WSIB registered\n";
 }
 
 /* ---------- handler ---------- */
