@@ -60,7 +60,7 @@
 
     notes.push("This minimum is charged on every dispatch and does not shrink if the work takes less time. Your invoice is this minimum plus only the additional items actually used, at the rates above.");
     notes.push("Anything not on this sheet (traffic control, private locates, permits, surface restoration) is agreed with you before we book.");
-    notes.push("Valid Ontario One Call locates are required before excavation; we confirm them and can arrange private locates.");
+    notes.push("Valid Ontario Dig Authority (Ontario One Call) locates are required before we dig; we confirm them and can arrange private locates.");
     notes.push("Rates valid for " + DAYS_VALID + " days from the date above. Canadian dollars; HST shown separately.");
 
     return {

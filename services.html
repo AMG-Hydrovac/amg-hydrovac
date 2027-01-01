@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261231a" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20270101a" />
   <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
   <script type="application/ld+json">
   {
@@ -39,18 +39,18 @@
     "provider": { "@type": "LocalBusiness", "@id": "https://amghydrovac.ca/#business", "name": "AMG Hydrovac", "legalName": "13575993 Canada Inc.", "telephone": "+1-888-482-4504", "url": "https://amghydrovac.ca/", "areaServed": "Southern Ontario" },
     "areaServed": ["Greater Toronto Area","Durham Region","York Region","Peel Region","Halton Region","Hamilton","Waterloo Region","Guelph","Niagara Region"],
     "hasOfferCatalog": { "@type": "OfferCatalog", "name": "Hydrovac Services", "itemListElement": [
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Hydrovac Excavation"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Daylighting"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Potholing"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Slot Trenching"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Vacuum Excavation"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Frost / Cold-Weather Digging"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Remote Hose Excavation"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Line Locating"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Utility Daylighting"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Water Box Repair & Replacement"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"24/7 Emergency Excavation"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Catch Basin & Oil-Grit Separator Cleaning"}}
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Hydrovac Excavation","url":"https://amghydrovac.ca/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Daylighting","url":"https://amghydrovac.ca/services/daylighting-potholing/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Potholing","url":"https://amghydrovac.ca/services/daylighting-potholing/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Slot Trenching","url":"https://amghydrovac.ca/services/slot-trenching/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Vacuum Excavation","url":"https://amghydrovac.ca/services/hydrovac-excavation/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Frost / Cold-Weather Digging","url":"https://amghydrovac.ca/services/frost-excavation/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Remote Hose Excavation","url":"https://amghydrovac.ca/services/remote-hose-excavation/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Utility Locating","url":"https://amghydrovac.ca/services/utility-locating/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Utility Daylighting","url":"https://amghydrovac.ca/services/daylighting-potholing/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Water Box Repair & Replacement","url":"https://amghydrovac.ca/services/water-box-repair/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"24/7 Emergency Excavation","url":"https://amghydrovac.ca/services/emergency-hydrovac/"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Catch Basin & Oil-Grit Separator Cleaning","url":"https://amghydrovac.ca/services/catch-basin-cleaning/"}}
     ]}
   }
   </script>
@@ -145,12 +145,13 @@
         <div class="section-head">
           <span class="eyebrow">Service Directory</span>
           <h2>Everything We Dig</h2>
-          <p class="lead">The full scope of non-destructive excavation AMG delivers for contractors, utilities and municipalities. Deep-dives on the core services follow below.</p>
+          <p class="lead">The full scope of non-destructive excavation AMG delivers for contractors, utilities and municipalities. Every card opens the full details, and the core services are summarised below.</p>
         </div>
         <div class="svc-index reveal">
           <div class="svc-index__item">
             <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 13a3 3 0 0 0 3 3"/></svg>Hydrovac Excavation</h4>
             <p>Pressurized water and high-flow vacuum for any dig near buried infrastructure — the safest, most precise way to move earth on a live site.</p>
+            <a class="card__link link-arrow" href="services/hydrovac-excavation/">Full details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <div class="svc-index__item">
             <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Daylighting</h4>
@@ -165,10 +166,12 @@
           <div class="svc-index__item">
             <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v16M9 4v16M14 9h6M14 13h6M14 17h6"/></svg>Slot Trenching</h4>
             <p>Narrow, clean trenches for conduit, cable and fibre — no over-dig, precise edges, and far less restoration for your crews.</p>
+            <a class="card__link link-arrow" href="services/slot-trenching/">Full details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <div class="svc-index__item">
             <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12l-2 7H8zM8 10l-3 11h14l-3-11"/></svg>Vacuum Excavation</h4>
             <p>High-capacity suction digging for contained, controlled excavations where mechanical equipment carries too much strike risk.</p>
+            <a class="card__link link-arrow" href="services/hydrovac-excavation/">Full details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <div class="svc-index__item">
             <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>Frost / Cold-Weather Digging</h4>
@@ -178,10 +181,12 @@
           <div class="svc-index__item">
             <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17a4 4 0 0 1 4-4h7a4 4 0 0 0 0-8H8"/><circle cx="4" cy="19" r="2"/><path d="M18 3l3 2-3 2"/></svg>Remote Hose Excavation</h4>
             <p>Remote hose reaches backyards, easements, tight lots and indoor digs — up to 300 ft (90 m) from the truck. Tell us the distance when you book.</p>
+            <a class="card__link link-arrow" href="services/remote-hose-excavation/">Full details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <div class="svc-index__item">
-            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Line Locating</h4>
-            <p>Private utility locates paired with visual confirmation — covering the services Ontario One Call doesn't register.</p>
+            <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Utility Locating</h4>
+            <p>We can arrange a private locate for the lines the public locate does not mark, then prove the marks with a hydrovac test hole before a machine digs.</p>
+            <a class="card__link link-arrow" href="services/utility-locating/">Full details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <div class="svc-index__item">
             <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20h20M4 20V8l5-3 5 3v12M14 20v-7h6v7"/></svg>Utility Daylighting</h4>
@@ -248,6 +253,7 @@
               <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span><span class="txt">Less surface damage means lower restoration cost for your crews</span></li>
               <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span><span class="txt">Safe to run alongside congested existing utilities</span></li>
             </ul>
+            <a class="btn mt-md" href="services/slot-trenching/">Slot trenching: full details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
 
@@ -310,6 +316,7 @@
               <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span><span class="txt">Ideal for backyards, tight lots, easements and indoor digs</span></li>
               <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span><span class="txt">Protects landscaping, hardscape and finished surfaces from heavy traffic</span></li>
             </ul>
+            <a class="btn mt-md" href="services/remote-hose-excavation/">Remote hose excavation: full details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
 
@@ -324,12 +331,13 @@
           <div class="reveal" data-reveal="right">
             <div class="svc-row__num">06 / Utility Line Locating</div>
             <h2>Locate, Then Prove It</h2>
-            <p class="lead mt-sm">We pair private utility locating with hydrovac daylighting so you don't just have a mark on the grass — you have the line, exposed and confirmed. Especially critical for unregistered private services.</p>
+            <p class="lead mt-sm">We confirm your public locate, can arrange a private locate for privately owned lines, and then daylight the marks with hydrovac — so you don't just have a mark on the grass, you have the line, exposed and confirmed.</p>
             <ul class="feature-list">
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span><span class="txt">Private locates for services beyond Ontario One Call scope</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span><span class="txt">Private locates can be arranged for lines the public locate does not cover</span></li>
               <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span><span class="txt">Visual verification removes guesswork before machine dig</span></li>
               <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span><span class="txt">Reduces strike risk and costly utility damage claims</span></li>
             </ul>
+            <a class="btn mt-md" href="services/utility-locating/">Utility locating: full details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
 
@@ -440,15 +448,15 @@
         <div class="accordion reveal">
           <div class="acc-item">
             <button class="acc-q" aria-expanded="false" aria-controls="faq1">What is hydro excavation, exactly?<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button>
-            <div class="acc-a" id="faq1"><p>Hydrovac uses pressurized water to break up soil and a powerful vacuum to remove the resulting slurry into an onboard tank. Because nothing mechanical touches the ground, it's the safest way to dig around buried utilities — no blades, no augers, no strikes.</p></div>
+            <div class="acc-a" id="faq1"><p>Hydrovac uses pressurized water to break up soil and a powerful vacuum to remove the resulting slurry into an onboard tank. Because nothing mechanical touches the ground, it's the safest way to dig around buried utilities — no blades, no augers, no strikes. More on <a class="accent" href="services/hydrovac-excavation/">how hydrovac works</a>.</p></div>
           </div>
           <div class="acc-item">
             <button class="acc-q" aria-expanded="false" aria-controls="faq2">Do you handle the locates, or do we?<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button>
-            <div class="acc-a" id="faq2"><p>We confirm valid Ontario One Call tickets before mobilizing and can arrange private locates for services that fall outside the public registry. We then daylight to confirm everything visually before any machine work begins.</p></div>
+            <div class="acc-a" id="faq2"><p>We confirm a valid Ontario Dig Authority (formerly Ontario One Call) locate before mobilizing and can arrange private locates for lines the public locate does not cover. We then daylight to confirm everything visually before any machine work begins. More on <a class="accent" href="services/utility-locating/">utility locating and verification</a>.</p></div>
           </div>
           <div class="acc-item">
             <button class="acc-q" aria-expanded="false" aria-controls="faq3">How far from the truck can you dig?<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button>
-            <div class="acc-a" id="faq3"><p>With remote hose, we can excavate up to 300 ft (90 m) from where the truck is parked — reaching backyards, easements, tight infill lots and indoor locations without driving across finished or sensitive surfaces.</p></div>
+            <div class="acc-a" id="faq3"><p>With remote hose, we can excavate up to 300 ft (90 m) from where the truck is parked — reaching backyards, easements, tight infill lots and indoor locations without driving across finished or sensitive surfaces. More on <a class="accent" href="services/remote-hose-excavation/">remote hose excavation</a>.</p></div>
           </div>
           <div class="acc-item">
             <button class="acc-q" aria-expanded="false" aria-controls="faq4">Can you really dig in the middle of an Ontario winter?<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button>
@@ -464,7 +472,7 @@
           </div>
           <div class="acc-item">
             <button class="acc-q" aria-expanded="false" aria-controls="faq7">What do you need from us before you arrive?<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button>
-            <div class="acc-a" id="faq7"><p>A valid Ontario One Call ticket (we confirm it, and can arrange private locates), a spot to stage the truck near the dig, a water fill point for long digs, and your site contact. If access is tight, say so when you book and we plan the remote hose.</p></div>
+            <div class="acc-a" id="faq7"><p>A valid Ontario Dig Authority locate (we confirm it, and can arrange private locates), a spot to stage the truck near the dig, a water fill point for long digs, and your site contact. If access is tight, say so when you book and we plan the remote hose.</p></div>
           </div>
           <div class="acc-item">
             <button class="acc-q" aria-expanded="false" aria-controls="faq8">Do you work for homeowners and plumbers?<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button>
@@ -517,13 +525,14 @@
           </div>
         </div>
         <div class="footer-col"><h5>Services</h5><ul>
+          <li><a href="services/hydrovac-excavation/">How Hydrovac Works</a></li>
           <li><a href="services/daylighting-potholing/">Daylighting</a></li>
             <li><a href="services/water-box-repair/">Water Boxes</a></li>
-          <li><a href="services.html#trenching">Slot Trenching</a></li>
+          <li><a href="services/slot-trenching/">Slot Trenching</a></li>
           <li><a href="services/catch-basin-cleaning/">Catch Basins &amp; OGS</a></li>
           <li><a href="services/frost-excavation/">Frost Excavation</a></li>
-          <li><a href="services.html#remote">Remote Hose</a></li>
-          <li><a href="services.html#locating">Line Locating</a></li>
+          <li><a href="services/remote-hose-excavation/">Remote Hose</a></li>
+          <li><a href="services/utility-locating/">Utility Locating</a></li>
           <li><a href="services/emergency-hydrovac/">Emergency Response</a></li>
         </ul></div>
         <div class="footer-col"><h5>Company</h5><ul>
@@ -559,6 +568,6 @@
     <a class="sticky-bar__quote" href="contact.html#quote-form">Instant Rate Sheet</a>
   </nav>
 
-  <script src="assets/js/main.js?v=20261231a" defer></script>
+  <script src="assets/js/main.js?v=20270101a" defer></script>
 </body>
 </html>
